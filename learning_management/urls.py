@@ -20,6 +20,9 @@ from accounts.views import TrainercreateView,StudentcreateView,UserCreateView,Tr
 from accounts.views import TrainerUpdateView
 from rest_framework.authtoken.views import ObtainAuthToken
 
+from study_space.views import CourseListCreateView
+from study_space.views import CourseRetrieveUpdateDeleteView
+
 
 
 urlpatterns = [
@@ -31,6 +34,12 @@ urlpatterns = [
     path('trainer/token/',ObtainAuthToken.as_view()),
     path('profile/me/',TrainerDetailView.as_view()),
     path('profile/complete/',TrainerUpdateView.as_view()),
+
+
+    #Course
+
+    path('course/',CourseListCreateView.as_view()),
+    path('course/<int:pk>/',CourseRetrieveUpdateDeleteView.as_view()),
 ]
 
     
