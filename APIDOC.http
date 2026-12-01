@@ -1,0 +1,62 @@
+
+# api call for trainer register
+
+###
+POST  http://127.0.0.1:8000/trainer/register/
+Content-Type: application/json
+
+{
+    "username":"sreyaa",
+    "email":"sreyaa@gmail.com",
+    "password":"sreyaa@123",
+    "phone":"8304073145"
+}
+
+
+#api call for student register
+
+###
+POST http://127.0.0.1:8000/student/register/
+Content-Type: application/json
+
+{
+    "username":"nila",
+    "email":"nila@gmail.com",
+    "password":"nila@123",
+    "phone":"9500056788"
+
+}
+
+#api call for trainer token
+
+###
+POST http://127.0.0.1:8000/trainer/token/
+Content-Type: application/json
+
+{
+    "username":"sreyaa",
+    "password":"sreyaa@123"
+}
+
+# api call for trainer details
+
+###
+GET  http://127.0.0.1:8000/profile/me/
+Accept: application/json
+Authorization: Token e4b295bb17e0f7c697f1f97308f00c07909c4504
+
+
+
+# api call for trainer updated
+
+###
+PUT  http://127.0.0.1:8000/profile/complete/
+Content-Type: application/json
+Authorization: Token e4b295bb17e0f7c697f1f97308f00c07909c4504
+
+
+{
+    "qualification":"bsc",
+    "specialization":"python",
+    "experience":16
+}

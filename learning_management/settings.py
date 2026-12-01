@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     "rest_framework",
     "accounts",
+    "rest_framework.authtoken",
 
 ]
 
@@ -131,3 +132,10 @@ MAILERS = {
 
 
 AUTH_USER_MODEL="accounts.User"
+
+
+AUTHENTICATION_BACKENDS=[
+    "django.contrib.auth.backends.ModelBackend",
+    "accounts.backends.EmailBackend",
+    
+]

@@ -16,7 +16,22 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
+from accounts.views import TrainercreateView,StudentcreateView,UserCreateView,TrainerDetailView
+from accounts.views import TrainerUpdateView
+from rest_framework.authtoken.views import ObtainAuthToken
+
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+
+    path('trainer/register/',TrainercreateView.as_view()),
+    path('student/register/',StudentcreateView.as_view()),
+
+    path('trainer/token/',ObtainAuthToken.as_view()),
+    path('profile/me/',TrainerDetailView.as_view()),
+    path('profile/complete/',TrainerUpdateView.as_view()),
 ]
+
+    
+
